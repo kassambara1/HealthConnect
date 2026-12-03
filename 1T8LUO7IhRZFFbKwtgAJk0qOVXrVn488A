@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealthConnect Mali-Chine — Plateforme d’accompagnement médical</title>
+<meta name="description" content="HealthConnect Mali-Chine : orientation, traduction et accompagnement des patients maliens vers les établissements de santé en Chine.">
+<style>
+  :root{
+    --teal:#0d9488; --teal-d:#0f766e; --teal-l:#5eead4;
+    --blue:#0ea5e9; --blue-d:#0369a1;
+    --ink:#0f172a; --slate:#334155; --muted:#64748b;
+    --line:#e2e8f0; --bg:#f8fafc; --bg2:#f1f5f9;
+    --card:#ffffff; --amber:#f59e0b; --rose:#e11d48; --green:#16a34a;
+    --radius:14px; --shadow:0 1px 3px rgba(15,23,42,.08),0 8px 24px rgba(15,23,42,.06);
+    --maxw:1180px;
+    --font:'Segoe UI',Roboto,'Helvetica Neue','PingFang SC','Noto Sans SC',Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto}
+  a{color:var(--teal-d);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3,h4{line-height:1.2;margin:0 0 .4em;color:var(--ink)}
+  h1{font-size:clamp(1.9rem,5vw,3rem)}h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}h3{font-size:clamp(1.15rem,2.4vw,1.4rem)}
+  p{margin:0 0 1em}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+  section{padding:clamp(40px,7vw,72px) 0}
+  .lead{color:var(--slate);font-size:clamp(1.02rem,2.2vw,1.18rem)}
+
+  /* HEADER */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:1.08rem}
+  .brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+  .brand small{display:block;font-size:.7rem;color:var(--muted);font-weight:600;letter-spacing:.02em}
+  .navlinks{display:flex;gap:4px;margin-left:8px;flex:1;flex-wrap:wrap}
+  .navlinks a{padding:8px 10px;border-radius:8px;color:var(--slate);font-size:.92rem;font-weight:600}
+  .navlinks a:hover{background:var(--bg2);text-decoration:none}
+  .nav-actions{display:flex;gap:8px;align-items:center}
+  .lang{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 8px;font-size:.82rem;color:var(--slate);cursor:pointer}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:700;border-radius:10px;padding:11px 18px;font-size:.94rem;font-family:inherit;text-decoration:none;transition:.15s}
+  .btn-primary{background:var(--teal);color:#fff}.btn-primary:hover{background:var(--teal-d);text-decoration:none}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn-ghost:hover{background:var(--bg2);text-decoration:none}
+  .btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-d);text-decoration:none}
+  .btn-sm{padding:8px 13px;font-size:.85rem}
+  .burger{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--ink)}
+  .menu-open .navlinks{display:flex}
+
+  /* HERO */
+  .hero{background:linear-gradient(180deg,#ecfeff,#f8fafc);border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,48px);align-items:center}
+  .hero h1 span{color:var(--teal-d)}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+  .badge{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600;color:var(--slate);display:flex;align-items:center;gap:6px}
+  .badge b{color:var(--teal-d)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+  .hero-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .hero-card h3{margin-bottom:12px}
+  .search-row{display:flex;gap:8px;flex-wrap:wrap}
+  .search-row select,.search-row input{flex:1;min-width:120px;padding:11px;border:1px solid var(--line);border-radius:9px;font-size:.92rem;font-family:inherit;background:#fff}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .stat b{display:block;font-size:clamp(1.3rem,3vw,1.8rem);color:var(--teal-d)}
+  .stat span{font-size:.8rem;color:var(--muted)}
+
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .card h3{margin-bottom:8px}
+  .ic{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#ccfbf1,#e0f2fe);display:grid;place-items:center;font-size:1.3rem;margin-bottom:12px}
+
+  .section-head{max-width:720px;margin-bottom:26px}
+  .section-head .eyebrow{color:var(--teal-d);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+  .center{text-align:center}.center .section-head{margin-left:auto;margin-right:auto}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+  .step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;padding-left:60px}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:22px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800}
+
+  /* tables */
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+  table{width:100%;border-collapse:collapse;background:#fff;min-width:520px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.9rem}
+  th{background:var(--bg2);font-weight:700;color:var(--slate)}
+  td:last-child,th:last-child{text-align:right}
+
+  /* pricing */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .price{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .price.featured{border:2px solid var(--teal);position:relative}
+  .price.featured::after{content:'Recommandé';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:999px}
+  .price h3{color:var(--teal-d)}
+  .price .amt{font-size:1.6rem;font-weight:800;margin:6px 0}
+  .price .amt small{font-size:.8rem;color:var(--muted);font-weight:600}
+  .price ul{margin:14px 0;padding:0;list-style:none;flex:1}
+  .price li{padding:7px 0 7px 26px;position:relative;font-size:.9rem;border-bottom:1px dashed var(--line)}
+  .price li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:800}
+  .price li.no::before{content:'—';color:var(--muted)}
+
+  /* forms */
+  .field{margin-bottom:14px}
+  label{display:block;font-size:.85rem;font-weight:600;margin-bottom:5px;color:var(--slate)}
+  input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font-size:.94rem;font-family:inherit;background:#fff;color:var(--ink)}
+  textarea{resize:vertical;min-height:90px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,3vw,28px);box-shadow:var(--shadow)}
+  .stepper{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+  .stepper .st{flex:1;min-width:90px;text-align:center;font-size:.78rem;color:var(--muted);padding:8px;border-radius:8px;background:var(--bg2);font-weight:600}
+  .stepper .st.active{background:var(--teal);color:#fff}
+  .stepper .st.done{background:var(--teal-l);color:var(--teal-d)}
+
+  /* accordion */
+  .acc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .acc-item{border-bottom:1px solid var(--line)}
+  .acc-item:last-child{border-bottom:0}
+  .acc-h{padding:16px 18px;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .acc-h:hover{background:var(--bg2)}
+  .acc-b{padding:0 18px;max-height:0;overflow:hidden;transition:.25s;color:var(--slate)}
+  .acc-item.open .acc-b{padding:0 18px 16px;max-height:400px}
+  .acc-item.open .acc-h .chev{transform:rotate(180deg)}
+  .chev{transition:.2s;color:var(--muted)}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.84rem;font-weight:600;color:var(--slate);cursor:pointer}
+  .chip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px}
+  .tag-teal{background:#ccfbf1;color:var(--teal-d)}
+  .tag-amber{background:#fef3c7;color:#b45309}
+  .tag-rose{background:#ffe4e6;color:var(--rose)}
+  .tag-green{background:#dcfce7;color:var(--green)}
+  .tag-blue{background:#e0f2fe;color:var(--blue-d)}
+
+  .note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;font-size:.86rem;color:#92400e}
+  .info{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;font-size:.86rem;color:var(--blue-d)}
+  .disclaimer{background:var(--bg2);border-left:3px solid var(--muted);padding:12px 14px;font-size:.84rem;color:var(--muted);border-radius:6px}
+
+  .page-title{padding:clamp(34px,6vw,56px) 0 8px;background:linear-gradient(180deg,#ecfeff,transparent)}
+  .page-title .eyebrow{color:var(--teal-d);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+
+  /* dashboards */
+  .dash{display:grid;grid-template-columns:230px 1fr;gap:22px}
+  .side{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;height:fit-content}
+  .side a{display:block;padding:10px 12px;border-radius:8px;color:var(--slate);font-weight:600;font-size:.9rem;cursor:pointer}
+  .side a.active,.side a:hover{background:var(--bg2);color:var(--ink);text-decoration:none}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .kpi b{display:block;font-size:1.6rem;color:var(--teal-d)}
+  .kpi span{font-size:.8rem;color:var(--muted)}
+
+  .timeline{position:relative;padding-left:22px}
+  .timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding-bottom:18px}
+  .tl-item::before{content:'';position:absolute;left:-19px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--teal);border:2px solid #fff;box-shadow:0 0 0 1px var(--teal)}
+  .tl-item .when{font-size:.78rem;color:var(--muted);font-weight:600}
+  .tl-item h4{margin:2px 0 4px;font-size:.98rem}
+
+  .ref-box{background:var(--teal);color:#fff;border-radius:12px;padding:18px;text-align:center;margin:14px 0}
+  .ref-box b{font-size:1.4rem;display:block;letter-spacing:.05em}
+
+  /* footer */
+  footer{background:var(--ink);color:#cbd5e1;padding:46px 0 24px;margin-top:20px}
+  footer h4{color:#fff;margin-bottom:12px;font-size:.95rem}
+  footer a{color:#cbd5e1;font-size:.88rem;display:block;padding:4px 0}
+  footer a:hover{color:#fff}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+  .social{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .social a{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.08);font-size:.8rem;font-weight:700}
+  .foot-bottom{border-top:1px solid #334155;margin-top:30px;padding-top:18px;font-size:.78rem;color:#94a3b8;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+  .mobile-menu{display:none}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-size:.9rem;z-index:200;box-shadow:var(--shadow);opacity:0;transition:.25s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(-6px)}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .g3,.g4,.steps,.price-grid{grid-template-columns:1fr 1fr}
+    .dash{grid-template-columns:1fr}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .navlinks{display:none;position:absolute;top:60px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:10px 16px;gap:2px}
+    .burger{display:block}
+    .nav-actions .btn span.lbl{display:none}
+    .g2,.g3,.g4,.steps,.price-grid,.row2,.stats,.kpis,.foot-grid{grid-template-columns:1fr}
+    .step{padding-left:22px}.step::before{position:static;margin-bottom:10px}
+    .price.featured::after{font-size:.65rem}
+  }
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" data-link="accueil">
+      <span class="logo">HC</span>
+      <span>HealthConnect<small>Mali · Chine</small></span>
+    </a>
+    <button class="burger" onclick="document.querySelector('header').classList.toggle('menu-open')">☰</button>
+    <nav class="navlinks" id="navlinks"></nav>
+    <div class="nav-actions">
+      <select class="lang" id="lang" aria-label="Langue">
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+        <option value="zh">中文</option>
+      </select>
+      <button class="btn btn-ghost btn-sm" data-link="client"><span>🔒</span><span class="lbl">Espace client</span></button>
+      <button class="btn btn-primary btn-sm" data-link="demande"><span>+</span><span class="lbl">Demander un accompagnement</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand" style="color:#fff"><span class="logo">HC</span><span>HealthConnect<small style="color:#94a3b8">Mali · Chine</small></span></div>
+      <p style="font-size:.88rem;margin-top:14px;max-width:340px">Accompagner, traduire, faciliter l’accès des patients maliens aux soins en Chine — du premier contact au retour au pays.</p>
+      <div class="social">
+        <a href="#" title="Facebook">FB</a><a href="#" title="Instagram">IG</a>
+        <a href="#" title="TikTok">TT</a><a href="#" title="WhatsApp">WA</a><a href="#" title="WeChat">WC</a>
+      </div>
+    </div>
+    <div>
+      <h4>Plateforme</h4>
+      <a data-link="services">Nos services</a>
+      <a data-link="hopitaux">Trouver un hôpital</a>
+      <a data-link="specialites">Spécialités</a>
+      <a data-link="process">Comment ça marche</a>
+      <a data-link="devis">Demander un devis</a>
+    </div>
+    <div>
+      <h4>Ressources</h4>
+      <a data-link="preparer">Préparer son séjour</a>
+      <a data-link="hebergements">Hébergements</a>
+      <a data-link="transport">Transport & accueil</a>
+      <a data-link="blog">Blog & conseils</a>
+      <a data-link="faq">FAQ</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a>Bamako, Mali · Bureau partenaire en Chine</a>
+      <a>contact@healthconnect.ml</a>
+      <a>WhatsApp : +223 XX XX XX XX</a>
+      <a>WeChat : HealthConnect_ML</a>
+      <a data-link="contact">Formulaire de contact</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="year"></span> HealthConnect Mali-Chine — Démonstration produit (MVP). Toutes les données affichées sont fictives et illustratives.</span>
+    <span data-link="legal" style="cursor:pointer">Mentions & avertissements</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============ DONNÉES DE DÉMO (fictives & illustratives) ============ */
+const DATA={
+  hospitals:[
+    {id:'bju',name:'Beijing United Family Hospital',city:'Pékin',spec:'Polyvalent',intl:'Oui',en:'Beijing',note:'Service international reconnu, anglophone.'},
+    {id:'simc',name:'Shanghai International Medical Center',city:'Shanghai',spec:'Polyvalent',intl:'Oui',en:'Shanghai',note:'Plateforme dédiée aux patients étrangers.'},
+    {id:'huashan',name:'Huashan Hospital (Dept. international)',city:'Shanghai',spec:'Neurologie',intl:'Oui',en:'Shanghai',note:'Centre de référence en neurochirurgie.'},
+    {id:'gzh',name:'First Affiliated Hospital, Sun Yat-sen',city:'Canton',spec:'Hépato-digestif',intl:'Partiel',en:'Guangzhou',note:'Forte réputation en hépatologie.'},
+    {id:'pkuph',name:'Peking University First Hospital',city:'Pékin',spec:'Urologie/Néphro',intl:'Partiel',en:'Beijing',note:'Service d’urologie réputé.'},
+    {id:'parkway',name:'Parkway Health (réseau)',city:'Shanghai',spec:'Polyvalent',intl:'Oui',en:'Shanghai',note:'Cliniques privées anglophones.'},
+    {id:'wuh',name:'West China Hospital, Sichuan Univ.',city:'Chengdu',spec:'Cardiologie',intl:'Partiel',en:'Chengdu',note:'Grand complex hospitalier universitaire.'},
+    {id:'glyh',name:'Guangdong General Hospital',city:'Canton',spec:'Cardiovasculaire',intl:'Partiel',en:'Guangzhou',note:'Chirurgie cardiaque avancée.'}
+  ],
+  cities:['Toutes','Pékin','Shanghai','Canton','Chengdu'],
+  specs:['Toutes','Polyvalent','Cardiologie','Neurologie','Hépato-digestif','Urologie/Néphro','Cardiovasculaire'],
+  specialties:[
+    {ic:'❤️',t:'Cardiologie & chirurgie cardiovasculaire',d:'Bilans, coronarographie, pontage, valves. Centres à Pékin, Shanghai et Canton.'},
+    {ic:'🧠',t:'Neurologie & neurochirurgie',d:'Tumeurs, épilepsie, pathologies vasculaires cérébrales.'},
+    {ic:'🦴',t:'Orthopédie & traumatologie',d:'Prothèses de hanche/genou, chirurgie du rachis, rééducation.'},
+    {ic:'🎗️',t:'Oncologie',d:'Diagnostic, chimiothérapie, radiothérapie, chirurgie carcinologique.'},
+    {ic:'👁️',t:'Ophtalmologie',d:'Chirurgie de la cataracte, DMLA, greffe de cornée.'},
+    {ic:'🌿',t:'Médecine traditionnelle chinoise (MTC)',d:'Acupuncture, phytothérapie, compléments aux traitements conventionnels.'},
+    {ic:'🤰',t:'Fertilité & procréation médicalement assistée',d:'Bilans d’infertilité, FIV (dans le cadre légal applicable).'},{ic:'🦷',t:'Stomatologie & implantologie',d:'Soins, implants, chirurgie maxillo-faciale.'}
+  ],
+  testimonials:[
+    {n:'Aminata D.',r:'Patiente accompagnée — Bamako',t:'« Du premier message WhatsApp jusqu’à mon retour, j’étais accompagnée à chaque étape. Les traductions de mes comptes rendus m’ont permis de continuer mon suivi à Bamako. »',stars:5},
+    {n:'Sékou K.',r:'Accompagnant d’un proche',t:'« Je ne parle ni chinois ni anglais. L’interprète présente à chaque rendez-vous a tout traduit en bambara/français. Serein. »',stars:5},
+    {n:'Dr. B. Touré',r:'Médecin prescripteur — Mali',t:'« Le dossier médical transmis était structuré. Cela facilite notre relais après le retour du patient. »',stars:4}
+  ],
+  blog:[
+    {t:'5 étapes pour préparer votre dossier médical avant la Chine',cat:'Préparation',read:'6 min',ex:'Réunir ordonnances, imagerie, comptes rendus : comment les organiser et les faire traduire.'},
+    {t:'Visa médical pour la Chine : ce qu’il faut savoir',cat:'Administratif',read:'8 min',ex:'Documents requis, délais, limites. Important : aucune garantie d’obtention.'},
+    {t:'Comprendre le fonctionnement d’un hôpital chinois',cat:'Culture santé',read:'7 min',ex:'Inscriptions, paiement, file d’attente : le déroulé type d’une consultation.'},
+    {t:'MTC et médecine occidentale : complémentarité',cat:'Spécialités',read:'5 min',ex:'Quand la médecine traditionnelle peut accompagner un traitement.'},
+    {t:'Budget séjour médical : à quoi s’attendre',cat:'Finances',read:'9 min',ex:'Honoraires, hébergement, transport : ordres de grandeur indicatifs.'}
+  ],
+  faq:[
+    {q:'HealthConnect est-il un établissement médical ?',a:'Non. HealthConnect est un service d’orientation, d’accompagnement et de traduction. Nous ne posons aucun diagnostic, ne prescrivons aucun traitement et ne garantissons aucun résultat médical.'},
+    {q:'Pouvez-vous garantir l’obtention de mon visa médical ?',a:'Non, personne ne peut garantir un visa. Nous vous orientons dans les démarches et vous aidons à préparer votre dossier, mais la décision relève des autorités consulaires chinoises.'},
+    {q:'Dans quelles langues proposez-vous l’accompagnement ?',a:'Français, bambara, anglais et chinois (mandarin). Notre coordinatrice en Chine est bilingue chinois-anglais et expérimentée en traduction médicale.'},
+    {q:'Combien coûte l’accompagnement ?',a:'Trois offres existent : Essentielle, Confort et Premium. Les fourchettes indicatives sont détaillées sur la page « Nos services ». Un devis personnalisé est établi après analyse de votre besoin.'},
+    {q:'Mes données médicales sont-elles protégées ?',a:'La protection des données sensibles est intégrée dès la conception. Les dossiers sont confidentiels, l’accès est restreint et les transferts encadrés selon les obligations applicables au Mali et en Chine.'},
+    {q:'Quels hôpitaux proposez-vous ?',a:'Nous orientons vers des établissements chinois disposant publiquement de services internationaux. La liste présentée est informative et non exhaustive ; aucun partenariat n’est revendiqué sauf accord documenté.'},
+    {q:'Puis-je étendre le suivi à mes proches ?',a:'Oui, des prestations pour accompagnants et familles existent (hébergement, transport, relais d’information vers le Mali).'}
+  ]
+};
+
+const PRICING=[
+  {name:'Essentielle',amt:'150 000 – 350 000 FCFA',sub:'≈ 1 700 – 4 000 RMB',featured:false,items:[
+    'Orientation vers 2-3 établissements adaptés','Traduction du dossier médical (FR/EN ⇄ ZH)','Aide à la préparation du dossier de visa','Conseil logistique (hôtel/transport) — recommandations','Suivi à distance par messagerie','Non inclus : accompagnement physique en Chine'
+  ]},
+  {name:'Confort',amt:'400 000 – 900 000 FCFA',sub:'≈ 4 500 – 10 000 RMB',featured:true,items:[
+    'Tout le contenu de l’offre Essentielle','Mise en relation confirmée avec l’établissement','Accueil à l’aéroport + transferts hôtel/hôpital','Accompagnement par interprète aux RDV clés','Réservation d’hébergement adapté','Suivi quotidien pendant le séjour','Traduction des comptes rendus post-soins'
+  ]},
+  {name:'Premium',amt:'1 000 000 – 2 200 000 FCFA',sub:'≈ 11 000 – 24 000 RMB',featured:false,items:[
+    'Tout le contenu de l’offre Confort','Coordinateur dédié 7j/7','Interprète présent à chaque RDV médical','Gestion complète de la logistique (transport, hébergement)','Assistance aux accompagnants et à la famille','Organisation du suivi médical à distance','Assistance post-retour au Mali (3 mois)'
+  ]}
+];
+
+/* ============ ROUTEUR & NAVIGATION ============ */
+const NAV=[
+  {k:'accueil',l:'Accueil'},{k:'apropos',l:'Qui sommes-nous'},{k:'services',l:'Services'},
+  {k:'hopitaux',l:'Trouver un hôpital'},{k:'specialites',l:'Spécialités'},{k:'process',l:'Comment ça marche'},
+  {k:'preparer',l:'Préparer son séjour'},{k:'hebergements',l:'Hébergements'},{k:'transport',l:'Transport'},
+  {k:'partenaires',l:'Partenaires'},{k:'blog',l:'Blog'},{k:'faq',l:'FAQ'},{k:'contact',l:'Contact'}
+];
+
+function buildNav(){
+  const el=document.getElementById('navlinks');
+  el.innerHTML=NAV.map(n=>`<a data-link="${n.k}">${n.l}</a>`).join('');
+  document.querySelectorAll('[data-link]').forEach(a=>{
+    a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.link);document.querySelector('header').classList.remove('menu-open')});
+  });
+}
+
+function go(route){
+  location.hash='#'+route;
+  render(route);
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+function render(route){
+  const app=document.getElementById('app');
+  const fn=ROUTES[route]||ROUTES.accueil;
+  app.innerHTML=fn();
+  afterRender(route);
+}
+
+/* ============ HELPERS ============ */
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const uid=()=>('HC-'+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(-3).toUpperCase());
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)};
+const store=(k,v)=>{if(v!==undefined){localStorage.setItem('hc_'+k,JSON.stringify(v));return v}try{return JSON.parse(localStorage.getItem('hc_'+k))}catch(e){return null}};
+const fmtFCFA=n=>n.toLocaleString('fr-FR')+' FCFA';
+
+function pt(eyebrow,title,sub){
+  return `<div class="page-title"><div class="wrap"><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${sub?`<p class="lead" style="max-width:680px">${sub}</p>`:''}</div></div>`;
+}
+
+/* ============ PAGES ============ */
+const ROUTES={};
+
+ROUTES.accueil=()=>`
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Votre pont vers les <span>soins de santé en Chine</span></h1>
+        <p class="lead">HealthConnect Mali-Chine accompagne les patients maliens à chaque étape : orientation vers les bons établissements, traduction médicale, assistance logistique et suivi après le retour. Serein, en français et en bambara.</p>
+        <div class="hero-badges">
+          <span class="badge">🩺 <b>Orientation</b> vérifiée</span>
+          <span class="badge">🗣️ <b>Traduction</b> FR/EN/ZH</span>
+          <span class="badge">🛬 <b>Accompagnement</b> sur place</span>
+          <span class="badge">🔒 <b>Données</b> protégées</span>
+        </div>
+        <div class="hero-cta">
+          <button class="btn btn-primary" data-link="demande">Demander un accompagnement</button>
+          <button class="btn btn-ghost" data-link="hopitaux">Trouver un hôpital</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>🔎 Rechercher un établissement</h3>
+        <p style="font-size:.9rem;color:var(--muted)">Filtrez par ville et par spécialité (liste informative, non exhaustive).</p>
+        <div class="search-row">
+          <select id="hCity"><option>Ville</option>${DATA.cities.slice(1).map(c=>`<option>${c}</option>`).join('')}</select>
+          <select id="hSpec"><option>Spécialité</option>${DATA.specs.slice(1).map(c=>`<option>${c}</option>`).join('')}</select>
+        </div>
+        <button class="btn btn-blue" style="width:100%;margin-top:10px" data-link="hopitaux">Voir les établissements</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>8</b><span>établissements référencés (informatif)</span></div>
+        <div class="stat"><b>4</b><span>langues accompagnées</span></div>
+        <div class="stat"><b>3</b><span>offres commerciales</span></div>
+        <div class="stat"><b>90 j</b><span>plan de lancement MVP</span></div>
+      </div>
+      <p class="disclaimer" style="margin-top:18px">Chiffres illustratifs pour cette démonstration produit. Aucune donnée réelle n’est utilisée.</p>
+    </div>
+  </section>
+
+  <section style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="section-head center" style="margin:0 auto 26px">
+        <div class="eyebrow">Pourquoi HealthConnect</div>
+        <h2>Né d’un besoin réel, conçu pour la communauté malienne</h2>
+      </div>
+      <div class="grid g3">
+        <div class="card"><div class="ic">🌍</div><h3>Double présence</h3><p>Une équipe au Mali pour la relation client et une coordinatrice en Chine, bilingue, qui connaît le système hospitalier local et parle directement aux établissements.</p></div>
+        <div class="card"><div class="ic">🗣️</div><h3>Barrière linguistique levée</h3><p>Traduction médicale FR/EN⇄ZH et interprétariat lors des rendez-vous. Vous comprenez chaque étape sans parler chinois.</p></div>
+        <div class="card"><div class="ic">📋</div><h3>Dossier structuré</h3><p>Vos documents médicaux sont organisés et traduits, transmis de façon encadrée et confidentielle aux établissements concernés.</p></div>
+        <div class="card"><div class="ic">🛡️</div><h3>Cadre éthique strict</h3><p>HealthConnect n’est pas un établissement médical. Aucun diagnostic, aucune prescription, aucune garantie de résultat ou de visa.</p></div>
+        <div class="card"><div class="ic">💬</div><h3>Multicanal</h3><p>WhatsApp Business pour le Mali, WeChat pour les partenaires chinois. Un suivi fluide des deux côtés.</p></div>
+        <div class="card"><div class="ic">📈</div><h3>Progressif & accessible</h3><p>Un MVP réaliste, des offres à budget maîtrisé, une montée en charge vers d’autres pays africains francophones.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Comment ça marche</div>
+        <h2>Six étapes, du premier contact au retour</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Prise de contact</h3><p>WhatsApp, formulaire ou WeChat. On comprend votre besoin.</p></div>
+        <div class="step"><h3>Analyse & orientation</h3><p>On identifie les établissements adaptés et la spécialité requise.</p></div>
+        <div class="step"><h3>Préparation</h3><p>Traduction du dossier, conseils visa, réservation hébergement/transport.</p></div>
+        <div class="step"><h3>Accompagnement</h3><p>Accueil, transferts, interprète aux rendez-vous, suivi quotidien.</p></div>
+        <div class="step"><h3>Après les soins</h3><p>Traduction des comptes rendus, transmission au patient et au médecin.</p></div>
+        <div class="step"><h3>Suivi au Mali</h3><p>Relais vers un suivi à distance et assistance post-retour.</p></div>
+      </div>
+      <p style="margin-top:18px"><button class="btn btn-ghost btn-sm" data-link="process">Voir le parcours détaillé →</button></p>
+    </div>
+  </section>
+
+  <section style="background:#0f766e;color:#fff">
+    <div class="wrap" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+      <div style="flex:1;min-width:260px">
+        <h2 style="color:#fff">Prêt à commencer ?</h2>
+        <p style="color:#ccfbf1;max-width:520px">Décrivez votre besoin en quelques minutes. Vous recevez une référence de suivi et un devis personnalisé.</p>
+      </div>
+      <button class="btn" style="background:#fff;color:var(--teal-d)" data-link="demande">Démarrer ma demande</button>
+    </div>
+  </section>
+
+  <section style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="section-head center" style="margin:0 auto 26px">
+        <div class="eyebrow">Témoignages</div>
+        <h2>Ce que disent les patients accompagnés</h2>
+      </div>
+      <div class="grid g3">
+        ${DATA.testimonials.map(t=>`<div class="card"><div style="color:var(--amber);font-size:1.1rem">${'★'.repeat(t.stars)}${'☆'.repeat(5-t.stars)}</div><p style="font-style:italic">${t.t}</p><b>${t.n}</b><br><span style="color:var(--muted);font-size:.85rem">${t.r}</span></div>`).join('')}
+      </div>
+      <p class="disclaimer" style="margin-top:18px">Témoignages fictifs et illustratifs, fournis pour la démonstration produit.</p>
+    </div>
+  </section>
+`;
+
+ROUTES.apropos=()=>`
+  ${pt('Qui sommes-nous','Une passerelle humaine entre le Mali et la Chine','HealthConnect est né du constat simple : partir se soigner dans un pays dont on ne parle pas la langue, sans repère administratif ni réseau local, est une épreuve. Nous sommes ce repère.')}
+  <section><div class="wrap">
+    <div class="grid g2">
+      <div class="card"><div class="ic">🎯</div><h3>Notre mission</h3><p>Rendre l’accès aux soins en Chine plus lisible, plus sûr et plus humain pour les patients maliens et leurs familles, en combinant un service d’accompagnement et une plateforme digitale accessible depuis le Mali et la Chine.</p></div>
+      <div class="card"><div class="ic">🔭</div><h3>Notre vision</h3><p>Devenir la référence de l’accompagnement médical Mali-Chine, puis s’étendre progressivement vers d’autres pays africains francophones, en bâtissant un réseau de partenaires fiables et transparent.</p></div>
+    </div>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card"><h3>Proximité</h3><p>Comprendre la réalité économique et culturelle du patient malien avant tout.</p></div>
+      <div class="card"><h3>Transparence</h3><p>Des prix indicatifs clairs, des limites du service assumées, aucune promesse irréaliste.</p></div>
+      <div class="card"><h3>Confidentialité</h3><p>Protection des données médicales intégrée dès la conception de la plateforme.</p></div>
+    </div>
+    <h2 style="margin-top:34px">Les fondateurs</h2>
+    <div class="grid g2">
+      <div class="card"><span class="tag tag-teal">Co-fondateur · Mali</span><h3>Pôle conception & développement commercial</h3><p>Stratégie, communication, relation client, gestion du site et développement commercial côté Mali. Premier point de contact des patients et de leurs familles.</p></div>
+      <div class="card"><span class="tag tag-blue">Co-fondatrice · Chine</span><h3>Pôle terrain & traduction</h3><p>Basée en Chine, bilingue chinois-anglais, expérimentée en traduction et accompagnement de patients étrangers. Interface directe avec les hôpitaux, l’hébergement et le transport.</p></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Notre positionnement</h3>
+      <p>Nous ne sommes ni une agence de voyages classique, ni un prestataire médical. Nous sommes un <b>facilitateur spécialisé en santé transfrontalière Mali-Chine</b>, à l’intersection de l’accompagnement humain, de la traduction médicale et de la coordination logistique — avec une promesse claire de limites éthiques.</p>
+    </div>
+  </div></section>
+`;
+
+ROUTES.services=()=>`
+  ${pt('Nos services','Un catalogue d’accompagnement complet','De l’orientation avant le départ au suivi après le retour, nos prestations couvrent tout le parcours. Choisissez une offre ou demandez un devis personnalisé.')}
+  <section><div class="wrap">
+    <div class="card" style="margin-bottom:18px">
+      <h3>A. Avant le départ</h3>
+      <div class="tablewrap"><table>
+        <tr><th>Prestation</th><th>Valeur pour le client</th><th>Mode de facturation</th></tr>
+        <tr><td>Orientation vers les hôpitaux chinois</td><td>Gagner du temps, éviter les mauvais choix</td><td>Incluse / forfait</td></tr>
+        <tr><td>Recherche d’établissement selon le besoin</td><td>Adéquation spécialité / pathologie</td><td>Forfait orientation</td></tr>
+        <tr><td>Mise en relation avec l’hôpital</td><td>Prise de contact structurée</td><td>Incluse (offres Confort+)</td></tr>
+        <tr><td>Traduction des documents médicaux</td><td>Dossier lisible par l’établissement</td><td>À la page / forfait</td></tr>
+        <tr><td>Aide à la préparation du dossier</td><td>Dossier complet et ordonné</td><td>Incluse</td></tr>
+        <tr><td>Assistance visa médical (orientation)</td><td>Démarches clarifiées</td><td>Incluse — sans garantie</td></tr>
+      </table></div>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+      <h3>B. Pendant le séjour en Chine</h3>
+      <div class="tablewrap"><table>
+        <tr><th>Prestation</th><th>Valeur pour le client</th><th>Mode de facturation</th></tr>
+        <tr><td>Accueil à l’aéroport</td><td>Arrivée sans stress</td><td>Forfait / prestation</td></tr>
+        <tr><td>Transport aéroport/hôtel/hôpital</td><td>Sécurité et ponctualité</td><td>Forfait ou à la course</td></tr>
+        <tr><td>Assistance linguistique FR/EN/ZH</td><td>Comprendre chaque échange</td><td>À l’heure / forfait</td></tr>
+        <tr><td>Accompagnement aux RDV médicaux</td><td>Présence rassurante</td><td>Incluse (Confort+)</td></tr>
+        <tr><td>Réservation d’hébergement adapté</td><td>Proximité avec l’hôpital</td><td>Commission / forfait</td></tr>
+        <tr><td>Interprétation des informations médicales</td><td>Pas de malentendu</td><td>Incluse (Confort+)</td></tr>
+      </table></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>C. Après les soins</h3><ul style="padding-left:18px"><li>Traduction des comptes rendus médicaux</li><li>Organisation du suivi administratif</li><li>Transmission des documents au patient et à sa famille</li><li>Assistance pour organiser le retour</li><li>Orientation vers un suivi à distance (si possible)</li><li>Assistance post-retour au Mali</li></ul><p class="info">Facturation : forfait post-soins inclus dans Confort/Premium, ou optionnelle dans Essentielle.</p></div>
+      <div class="card"><h3>D. Services complémentaires</h3><ul style="padding-left:18px"><li>Assistance aux étudiants maliens en Chine</li><li>Orientation pour urgences non médicales</li><li>Accompagnement des familles</li><li>Séjours médicaux personnalisés</li><li>Information sur le système de santé chinois</li></ul><p class="info">Facturation : à la prestation ou contrat annuel (associations, entreprises).</p></div>
+    </div>
+
+    <h2 style="margin-top:34px">Nos offres commerciales</h2>
+    <p class="lead">Fourchettes indicatives en FCFA et RMB. Le devis final dépend du besoin, de la durée et de la spécialité.</p>
+    <div class="price-grid">
+      ${PRICING.map(p=>`<div class="price ${p.featured?'featured':''}">
+        <h3>${p.name}</h3>
+        <div class="amt">${p.amt}<br><small>${p.sub}</small></div>
+        <ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+        <button class="btn ${p.featured?'btn-primary':'btn-ghost'}" data-link="devis">Demander un devis</button>
+      </div>`).join('')}
+    </div>
+    <p class="disclaimer" style="margin-top:18px">Estimations indicatives à titre de démonstration. Les prix réels sont confirmés par devis. 1 RMB ≈ 90 FCFA (taux indicatif, sujet à variation).</p>
+  </div></section>
+`;
+
+ROUTES.hopitaux=()=>`
+  ${pt('Trouver un hôpital','Établissements chinois disposant de services internationaux','Liste informative et non exhaustive. HealthConnect ne revendique aucun partenariat sauf accord documenté.')}
+  <section><div class="wrap">
+    <div class="chips">
+      ${DATA.cities.map((c,i)=>`<span class="chip ${i===0?'active':''}" data-filter="city" data-val="${c}">${c}</span>`).join('')}
+    </div>
+    <div class="chips">
+      ${DATA.specs.map((c,i)=>`<span class="chip ${i===0?'active':''}" data-filter="spec" data-val="${c}">${c}</span>`).join('')}
+    </div>
+    <div class="grid g2" id="hList">
+      ${DATA.hospitals.map(h=>hospitalCard(h)).join('')}
+    </div>
+    <p class="note" style="margin-top:18px">⚠️ Ces établissements sont cités à titre informatif d’après leurs services internationaux publics. La disponibilité réelle, les délais et les tarifs doivent être confirmés directement auprès de chaque établissement. HealthConnect ne garantit ni accès ni résultat.</p>
+  </div></section>
+`;
+function hospitalCard(h){
+  return `<div class="card">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+      <h3 style="margin:0">${h.name}</h3>
+      <span class="tag ${h.intl==='Oui'?'tag-green':'tag-amber'}">${h.intl==='Oui'?'Intl. complet':'Intl. partiel'}</span>
+    </div>
+    <p style="margin:6px 0;color:var(--muted);font-size:.88rem">📍 ${h.city} · 🩺 ${h.spec}</p>
+    <p style="font-size:.9rem">${h.note}</p>
+    <button class="btn btn-ghost btn-sm" data-link="demande">Demander une orientation</button>
+  </div>`;
+}
+
+ROUTES.specialites=()=>`
+  ${pt('Spécialités médicales','Les domaines où la Chine dispose de centres reconnus','Information générale. Toute orientation est adaptée à votre cas personnel après analyse du dossier.')}
+  <section><div class="wrap">
+    <div class="grid g3">
+      ${DATA.specialties.map(s=>`<div class="card"><div class="ic">${s.ic}</div><h3>${s.t}</h3><p style="font-size:.9rem">${s.d}</p><button class="btn btn-ghost btn-sm" data-link="devis">Demander un avis</button></div>`).join('')}
+    </div>
+    <div class="info" style="margin-top:18px">Pour chaque spécialité, nous orientons vers un ou plusieurs établissements et vous aidons à préparer un dossier adapté. Aucune prescription n’est effectuée par HealthConnect.</div>
+  </div></section>
+`;
+
+ROUTES.process=()=>`
+  ${pt('Comment ça marche','Le parcours d’accompagnement, étape par étape','De la première prise de contact au suivi post-retour : voici ce qui se passe à chaque phase.')}
+  <section><div class="wrap">
+    <div class="timeline">
+      <div class="tl-item"><div class="when">Jour 0</div><h4>Prise de contact</h4><p>Vous nous écrivez via le formulaire, WhatsApp ou WeChat. Nous confirmons la réception et planifrons un échange.</p></div>
+      <div class="tl-item"><div class="when">Jour 1-3</div><h4>Analyse du besoin</h4><p>Recueil du contexte médical (avec votre consentement), identification de la spécialité et des établissements pertinents.</p></div>
+      <div class="tl-item"><div class="when">Jour 3-7</div><h4>Devis & orientation</h4><p>Devis personnalisé, présentation de 2-3 établissements adaptés, recommandations logistiques.</p></div>
+      <div class="tl-item"><div class="when">Avant départ</div><h4>Préparation du dossier</h4><p>Traduction des documents, structuration du dossier, conseils visa, réservation hébergement et transport.</p></div>
+      <div class="tl-item"><div class="when">Arrivée en Chine</div><h4>Accueil & accompagnement</h4><p>Accueil à l’aéroport, transferts, présence d’un interprète aux rendez-vous, suivi quotidien.</p></div>
+      <div class="tl-item"><div class="when">Pendant les soins</div><h4>Coordination</h4><p>Interface avec l’hôpital, gestion des formalités, relais d’information vers la famille au Mali.</p></div>
+      <div class="tl-item"><div class="when">Après les soins</div><h4>Clôture & transmission</h4><p>Traduction des comptes rendus, organisation du retour, transmission au patient et à son médecin.</p></div>
+      <div class="tl-item"><div class="when">Retour au Mali</div><h4>Suivi à distance</h4><p>Orientation vers un suivi local, assistance post-retour selon l’offre choisie.</p></div>
+    </div>
+  </div></section>
+`;
+
+ROUTES.preparer=()=>`
+  ${pt('Préparer son séjour','Tout ce qu’il faut préparer avant le départ','Une checklist claire pour arriver prêt. Aucune de ces étapes ne garantit l’obtention d’un visa ou l’accès à un traitement.')}
+  <section><div class="wrap">
+    <div class="grid g2">
+      <div class="card"><h3>✅ Checklist du dossier médical</h3><ul style="padding-left:18px"><li>Comptes rendus médicaux récents</li><li>Ordonnances en cours</li><li>Résultats d’imagerie (radio, IRM, scanner)</li><li>Bilans biologiques</li><li>Antécédents et allergies</li><li>Coordonnées de votre médecin traitant au Mali</li></ul><p class="info">Nous traduisons et structurons ce dossier pour l’établissement chinois.</p></div>
+      <div class="card"><h3>🛂 Démarche de visa médical</h3><ul style="padding-left:18px"><li>Passeport valide (6 mois minimum)</li><li>Lettre d’invitation / attestation de l’établissement</li><li>Dossier médical justifiant le déplacement</li><li>Formulaire de visa consulaire</li><li>Photos d’identité conformes</li><li>Justificatif de ressources</li></ul><p class="note">⚠️ Aucune garantie d’obtention. La décision relève des autorités consulaires chinoises.</p></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h3>💡 Bon à savoir</h3><div class="grid g3"><div><b>Langue :</b> prévoyez un interprète, c’est notre cœur de métier.</div><div><b>Paiement :</b> les hôpitaux chinois demandent souvent un acompte à l’inscription.</div><div><b>Hébergement :</b> proche de l’hôpital = moins de fatigue et de transport.</div></div></div>
+  </div></section>
+`;
+
+ROUTES.hebergements=()=>`
+  ${pt('Hébergements & hôtels','Des logements adaptés près des établissements','Nous orientons vers des hébergements proches des hôpitaux et adaptés aux patients (accessibilité, proximité, budget).')}
+  <section><div class="wrap">
+    <div class="tablewrap"><table>
+      <tr><th>Type</th><th>Profil</th><th>Budget indicatif/nuit</th><th>Ville</th></tr>
+      <tr><td>Hôtel économique</td><td>Proche hôpital, propre, basique</td><td>200-350 RMB ≈ 18 000-32 000 FCFA</td><td>Pékin / Shanghai</td></tr>
+      <tr><td>Hôtel de standing</td><td>Confort, services, accessible</td><td>500-900 RMB ≈ 45 000-80 000 FCFA</td><td>Pékin / Shanghai</td></tr>
+      <tr><td>Résidence médicale</td><td>Long séjour, kitchenette</td><td>300-600 RMB ≈ 27 000-54 000 FCFA</td><td>Canton / Chengdu</td></tr>
+      <tr><td>Appartement accompagnant</td><td>Famille, plusieurs chambres</td><td>400-700 RMB ≈ 36 000-63 000 FCFA</td><td>Toutes villes</td></tr>
+    </table></div>
+    <p class="disclaimer" style="margin-top:18px">Prix indicatifs, non contractuels. Les réservations réelles dépendent de la disponibilité et des partenaires locaux. HealthConnect perçoit une commission sur certaines réservations.</p>
+  </div></section>
+`;
+
+ROUTES.transport=()=>`
+  ${pt('Transport & accueil','De l’aéroport à l’hôpital, sans souci logistique','Transferts privés, accompagnement, gestion des déplacements pendant tout le séjour.')}
+  <section><div class="wrap">
+    <div class="grid g3">
+      <div class="card"><div class="ic">🛬</div><h3>Accueil aéroport</h3><p>Récupération à l’aéroport, panneau nominatif, assistance aux bagages.</p></div>
+      <div class="card"><div class="ic">🚗</div><h3>Transferts privés</h3><p>Aéroport ↔ hôtel ↔ hôpital. Véhicule adapté si nécessaire.</p></div>
+      <div class="card"><div class="ic">🧭</div><h3>Mobilité quotidienne</h3><p>Déplacements entre RDV, pharmacie, formalités.</p></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h3>Fourchettes indicatives</h3><div class="tablewrap"><table><tr><th>Prestation</th><th>Tarif indicatif</th></tr><tr><td>Transfert aéroport (aller simple)</td><td>200-400 RMB ≈ 18 000-36 000 FCFA</td></tr><tr><td>Transfert hôtel/hôpital</td><td>80-200 RMB ≈ 7 000-18 000 FCFA</td></tr><tr><td>Véhicule avec chauffeur (demi-journée)</td><td>500-900 RMB ≈ 45 000-80 000 FCFA</td></tr></table></div></div>
+  </div></section>
+`;
+
+ROUTES.partenaires=()=>`
+  ${pt('Nos partenaires','Un réseau en cours de construction','HealthConnect bâtit son réseau de partenaires en Chine : hôpitaux, hôtels, transporteurs, traducteurs. Cette page présentera les accords signés.')}
+  <section><div class="wrap">
+    <div class="info">À ce jour (démonstration), aucun partenariat n’est revendiqué. La liste des partenaires réels sera publiée ici au fur et à mesure de la signature d’accords, avec mention du type de collaboration.</div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card"><h3>Types de partenaires recherchés</h3><ul style="padding-left:18px"><li>Hôpitaux publics et privés avec services internationaux</li><li>Centres médicaux spécialisés</li><li>Services internationaux des hôpitaux</li><li>Hôtels et résidences temporaires</li><li>Services de transport sanitaire</li><li>Traducteurs médicaux certifiés</li><li>Services administratifs locaux</li></ul></div>
+      <div class="card"><h3>Méthode de sélection</h3><ul style="padding-left:18px"><li>Vérification de l’agrément et de la réputation</li><li>Évaluation du service international réel</li><li>Test de communication et de réactivité</li><li>Visite physique quand possible</li><li>Accord écrit encadrant les responsabilités</li><li>Révision périodique de la qualité</li></ul></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h3>Vous êtes un établissement chinois ?</h3><p>Une présentation professionnelle en anglais est disponible pour entamer une collaboration. Contactez-nous via le formulaire.</p><button class="btn btn-primary btn-sm" data-link="contact">Nous contacter</button></div>
+  </div></section>
+`;
+
+ROUTES.blog=()=>`
+  ${pt('Blog & conseils santé','Comprendre, préparer, partir serein','Articles pour mieux appréhender le système de santé chinois et préparer votre séjour. (Contenus illustratifs pour la démo.)')}
+  <section><div class="wrap">
+    <div class="grid g2">
+      ${DATA.blog.map(b=>`<div class="card"><span class="tag tag-blue">${b.cat}</span><h3 style="margin-top:8px">${b.t}</h3><p style="font-size:.9rem">${b.ex}</p><span style="color:var(--muted);font-size:.82rem">⏱️ ${b.read} de lecture</span></div>`).join('')}
+    </div>
+  </div></section>
+`;
+
+ROUTES.faq=()=>`
+  ${pt('FAQ','Vos questions, nos réponses','Les questions les plus fréquentes sur notre cadre, nos services et nos limites.')}
+  <section><div class="wrap" style="max-width:820px">
+    <div class="acc">
+      ${DATA.faq.map((f,i)=>`<div class="acc-item" data-acc="${i}"><div class="acc-h">${f.q}<span class="chev">▾</span></div><div class="acc-b"><p style="margin:0">${f.a}</p></div></div>`).join('')}
+    </div>
+    <div class="card" style="margin-top:22px;text-align:center"><p>Une autre question ?</p><button class="btn btn-primary" data-link="contact">Posez votre question</button></div>
+  </div></section>
+`;
+
+ROUTES.contact=()=>`
+  ${pt('Contact','Parlons de votre projet','Écrivez-nous. Nous répondons sous 24-48h ouvrées. Pour une demande d’accompagnement complète, utilisez plutôt le formulaire dédié.')}
+  <section><div class="wrap">
+    <div class="grid g2">
+      <div class="form-card">
+        <h3>Formulaire de contact</h3>
+        <div class="field"><label>Nom complet</label><input id="cName" placeholder="Votre nom"></div>
+        <div class="row2">
+          <div class="field"><label>Email</label><input id="cEmail" type="email" placeholder="vous@exemple.com"></div>
+          <div class="field"><label>Téléphone / WhatsApp</label><input id="cPhone" placeholder="+223 ..."></div>
+        </div>
+        <div class="field"><label>Sujet</label><select id="cSubject"><option>Information générale</option><option>Partenariat (établissement)</option><option>Presse / média</option><option>Autre</option></select></div>
+        <div class="field"><label>Message</label><textarea id="cMsg" placeholder="Votre message..."></textarea></div>
+        <button class="btn btn-primary" onclick="submitContact()">Envoyer le message</button>
+      </div>
+      <div class="card">
+        <h3>Autres canaux</h3>
+        <p><b>WhatsApp Business :</b> +223 XX XX XX XX<br><b>WeChat :</b> HealthConnect_ML<br><b>Email :</b> contact@healthconnect.ml</p>
+        <p><b>Bureau Mali :</b> Bamako (adresse à confirmer)<br><b>Relais Chine :</b> Coordinatrice sur place</p>
+        <div class="info">Pour les partenaires hospitaliers chinois : présentation professionnelle en anglais disponible sur demande.</div>
+        <h3 style="margin-top:18px">Canaux sociaux</h3>
+        <div class="social" style="margin:0"><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">LinkedIn</a></div>
+      </div>
+    </div>
+  </div></section>
+`;
+
+ROUTES.legal=()=>`
+  ${pt('Mentions & avertissements','Cadre juridique, éthique et limites','Lecture importante avant toute démarche.')}
+  <section><div class="wrap" style="max-width:820px">
+    <div class="card" style="margin-bottom:18px"><h3>Nature de l’activité</h3><p>HealthConnect Mali-Chine est un service d’orientation, d’accompagnement administratif et logistique, et de traduction. <b>HealthConnect n’est pas un établissement médical.</b> Nous ne posons aucun diagnostic, ne prescrivons aucun traitement et ne garantissons aucun résultat médical.</p></div>
+    <div class="card" style="margin-bottom:18px"><h3>Limites explicites</h3><ul style="padding-left:18px"><li>Aucune garantie d’obtention de visa médical.</li><li>Aucune garantie d’accès à un traitement ou à un établissement.</li><li>Aucune garantie de résultat médical.</li><li>Aucune pratique médicale : interprétation, pas de conseils cliniques.</li></ul></div>
+    <div class="card" style="margin-bottom:18px"><h3>Protection des données</h3><p>Les données de santé sont sensibles. Elles sont traitées avec un accès restreint, une finalité explicite et un encadrement des transferts internationaux, conformément aux obligations applicables au Mali et en Chine. Cette démo ne stocke aucune donnée réelle : tout reste dans le navigateur (localStorage).</p></div>
+    <div class="card" style="margin-bottom:18px"><h3>Réglementation publicitaire</h3><p>Aucune publicité trompeuse n’est diffusée. Les informations médicales restent générales et ne remplacent pas un avis médical. Les prix sont indicatifs.</p></div>
+    <div class="card"><h3>Formalités au Mali & en Chine</h3><p>Création d’entreprise au Mali selon le cadre SARL/EI en vigueur ; activité en Chine à structurer avec un conseil local (représentation, contrat avec un partenaire, ou statut adapté). Les obligations contractuelles, d’assurance professionnelle et de transfert de données doivent être validées par un conseil juridique avant lancement commercial réel.</p></div>
+    <p class="disclaimer">Cette page est fournie à titre informatif pour la démonstration et ne constitue pas un conseil juridique.</p>
+  </div></section>
+`;
+
+/* ===== FORMULAIRE D’ACCOMPAGNEMENT MULTI-ÉTAPES ===== */
+ROUTES.demande=()=>{
+  window._step=1;
+  return `
+  ${pt('Demande d’accompagnement','Décrivez votre besoin en 4 étapes','Vos réponses sont enregistrées dans votre navigateur pour cette démo. À l issue, vous recevez une référence de suivi.')}
+  <section><div class="wrap" style="max-width:760px">
+    <div class="form-card">
+      <div class="stepper">
+        <div class="st active" id="st1">1 · Vos informations</div>
+        <div class="st" id="st2">2 · Besoin médical</div>
+        <div class="st" id="st3">3 · Séjour</div>
+        <div class="st" id="st4">4 · Confirmation</div>
+      </div>
+      <div id="formStep"></div>
+    </div>
+  </div></section>`;
+};
+
+function renderStep(){
+  const c=$('#formStep'); if(!c) return;
+  const d=store('draft')||{};
+  const steps=['st1','st2','st3','st4'];
+  steps.forEach((s,i)=>{$('#'+s).className='st'+(i+1<window._step?' done':i+1===window._step?' active':'')});
+  if(window._step===1) c.innerHTML=`
+    <div class="field"><label>Nom complet *</label><input id="dName" value="${d.name||''}" placeholder="Prénom NOM"></div>
+    <div class="row2">
+      <div class="field"><label>Email *</label><input id="dEmail" type="email" value="${d.email||''}" placeholder="vous@exemple.com"></div>
+      <div class="field"><label>Téléphone / WhatsApp *</label><input id="dPhone" value="${d.phone||''}" placeholder="+223 ..."></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Ville de résidence</label><input id="dCity" value="${d.city||''}" placeholder="Bamako"></div>
+      <div class="field"><label>Pour qui ?</label><select id="dFor"><option ${d.for==='Moi'?'selected':''}>Moi</option><option ${d.for==='Un proche'?'selected':''}>Un proche</option><option ${d.for==='Famille'?'selected':''}>Famille</option></select></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary" onclick="next1()">Continuer →</button></div>`;
+  if(window._step===2) c.innerHTML=`
+    <div class="field"><label>Spécialité recherchée</label><select id="dSpec">${DATA.specs.slice(1).map(s=>`<option ${d.spec===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="field"><label>Ville(s) envisagée(s) en Chine</label><select id="dCityCN"><option>Indifférent</option>${DATA.cities.slice(1).map(s=>`<option ${d.cityCN===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    <div class="field"><label>Décrivez votre situation médicale *</label><textarea id="dDesc" placeholder="Contexte, symptômes,Examens déjà réalisés...">${d.desc||''}</textarea></div>
+    <div class="note">⚠️ Ne partagez pas d’informations non nécessaires. HealthConnect ne pose aucun diagnostic.</div>
+    <div style="display:flex;justify-content:space-between"><button class="btn btn-ghost" onclick="back()">← Retour</button><button class="btn btn-primary" onclick="next2()">Continuer →</button></div>`;
+  if(window._step===3) c.innerHTML=`
+    <div class="row2">
+      <div class="field"><label>Offre envisagée</label><select id="dOffer">${PRICING.map(p=>`<option ${d.offer===p.name?'selected':''}>${p.name}</option>`).join('')}</select></div>
+      <div class="field"><label>Date souhaitée (approx.)</label><input id="dDate" type="date" value="${d.date||''}"></div>
+    </div>
+    <div class="field"><label>Budget approximatif</label><select id="dBudget"><option>Moins de 300 000 FCFA</option><option>300 000 - 800 000 FCFA</option><option>Plus de 800 000 FCFA</option><option>À définir ensemble</option></select></div>
+    <div class="field"><label>Besoin d’hébergement / transport ?</label><select id="dLogi"><option>Oui, les deux</option><option>Hébergement seulement</option><option>Transport seulement</option><option>Non</option></select></div>
+    <div class="field"><label>Consentement *</label><label style="font-weight:400;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="dConsent" style="width:auto;margin-top:5px"><span>J’accepte que mes données soient traitées pour cette demande (démo — données locales uniquement).</span></label></div>
+    <div style="display:flex;justify-content:space-between"><button class="btn btn-ghost" onclick="back()">← Retour</button><button class="btn btn-primary" onclick="next3()">Envoyer la demande</button></div>`;
+  if(window._step===4){
+    const req=store('lastReq');
+    c.innerHTML=`
+    <div class="ref-box">✅ Demande enregistrée<br><b>${req?req.ref:'—'}</b></div>
+    <p>Votre demande a été enregistrée dans cette démonstration. Un conseiller reviendrait vers vous sous 24-48h ouvrées pour un échange et un devis personnalisé.</p>
+    <div class="card"><h3>Récapitulatif</h3><p><b>Patient :</b> ${req?req.name:''}<br><b>Spécialité :</b> ${req?req.spec:''}<br><b>Offre :</b> ${req?req.offer:''}<br><b>Ville Chine :</b> ${req?req.cityCN:''}</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn btn-primary" data-link="client">Suivre dans mon espace</button>
+      <button class="btn btn-ghost" data-link="accueil">Retour à l’accueil</button>
+    </div>`;
+    // rebind data-link
+    $$('#formStep [data-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.link)}));
+  }
+}
+function saveDraft(){const d={name:$('#dName')?.value,email:$('#dEmail')?.value,phone:$('#dPhone')?.value,city:$('#dCity')?.value,for:$('#dFor')?.value};store('draft',d)}
+function next1(){saveDraft();const n=$('#dName').value,e=$('#dEmail').value,p=$('#dPhone').value;if(!n||!e||!p){toast('Merci de remplir les champs obligatoires');return}window._step=2;renderStep()}
+function next2(){const d=store('draft')||{};d.spec=$('#dSpec').value;d.cityCN=$('#dCityCN').value;d.desc=$('#dDesc').value;store('draft',d);if(!d.desc){toast('Décrivez brièvement votre situation');return}window._step=3;renderStep()}
+function next3(){const d=store('draft')||{};d.offer=$('#dOffer').value;d.date=$('#dDate').value;d.budget=$('#dBudget').value;d.logi=$('#dLogi').value;if(!$('#dConsent').checked){toast('Merci d’accepter le consentement');return}store('draft',d);
+  const req={ref:uid(),...d,status:'Reçue',date:new Date().toLocaleDateString('fr-FR'),channel:'Formulaire web'};
+  const list=store('requests')||[];list.push(req);store('requests',list);store('lastReq',req);
+  window._step=4;renderStep();toast('Demande enregistrée : '+req.ref)}
+function back(){window._step--;renderStep()}
+
+function submitContact(){
+  const n=$('#cName').value,e=$('#cEmail').value,m=$('#cMsg').value;
+  if(!n||!e||!m){toast('Merci de remplir les champs obligatoires');return}
+  toast('Message envoyé (démo). Réponse simulée sous 24-48h.');
+  $('#cName').value='';$('#cEmail').value='';$('#cPhone').value='';$('#cMsg').value='';
+}
+
+/* ===== DEVIS ===== */
+ROUTES.devis=()=>`
+  ${pt('Devis personnalisé','Estimez votre accompagnement','Renseignez votre besoin pour recevoir une fourchette indicative. Le devis final est confirmé après échange.')}
+  <section><div class="wrap" style="max-width:680px">
+    <div class="form-card">
+      <div class="field"><label>Spécialité</label><select id="qSpec">${DATA.specs.slice(1).map(s=>`<option>${s}</option>`).join('')}</select></div>
+      <div class="row2">
+        <div class="field"><label>Durée estimée du séjour</label><select id="qDur"><option>1 semaine</option><option>2 semaines</option><option>3-4 semaines</option><option>Plus d’un mois</option></select></div>
+        <div class="field"><label>Offre souhaitée</label><select id="qOffer">${PRICING.map(p=>`<option>${p.name}</option>`).join('')}</select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Hébergement requis ?</label><select id="qHotel"><option>Oui</option><option>Non</option></select></div>
+        <div class="field"><label>Transport aéroport requis ?</label><select id="qTrans"><option>Oui</option><option>Non</option></select></div>
+      </div>
+      <div class="field"><label>Nombre de personnes</label><input id="qPpl" type="number" min="1" value="1"></div>
+      <button class="btn btn-primary" onclick="calcDevis()">Calculer l’estimation</button>
+      <div id="qResult" style="margin-top:14px"></div>
+    </div>
+  </div></section>
+`;
+function calcDevis(){
+  const base={Essentielle:250000,Confort:650000,Premium:1600000};
+  const offer=$('#qOffer').value,dur=$('#qDur').value,hotel=$('#qHotel').value,trans=$('#qTrans').value,ppl=parseInt($('#qPpl').value)||1;
+  let low=base[offer],high=base[offer];
+  const mult={1:1,'2':1.6,'3-4':2.4,'Plus d’un mois':3.2};
+  low*=mult[dur]||1;high=(low*1.4);
+  if(hotel==='Oui'){low+=ppl*20000*7;high+=ppl*60000*7}
+  if(trans==='Oui'){low+=20000;high+=50000}
+  low=Math.round(low/1000)*1000;high=Math.round(high/1000)*1000;
+  $('#qResult').innerHTML=`<div class="ref-box" style="background:var(--blue)">Estimation indicative<br><b>${fmtFCFA(low)} — ${fmtFCFA(high)}</b><br><small style="opacity:.9">≈ ${Math.round(low/90).toLocaleString()} — ${Math.round(high/90).toLocaleString()} RMB</small></div>
+  <p class="info">Estimation non contractuelle, basée sur l’offre « ${offer} ». Demandez un devis détaillé via le formulaire d’accompagnement.</p>
+  <button class="btn btn-primary" data-link="demande">Demander un devis détaillé</button>`;
+  $$('#qResult [data-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.link)}));
+}
+
+/* ===== PRISE DE RDV ===== */
+ROUTES.rdv=()=>`
+  ${pt('Prise de rendez-vous','Planifiez un échange avec un conseiller','Choisissez un créneau pour un appel d’orientation. Confirmation immédiate (démo).')}
+  <section><div class="wrap" style="max-width:680px">
+    <div class="form-card">
+      <div class="field"><label>Motif</label><select id="rMotif"><option>Premier échange d’orientation</option><option>Suivi de demande existante</option><option>Question logistique</option></select></div>
+      <div class="field"><label>Canal</label><select id="rCanal"><option>WhatsApp</option><option>Appel téléphonique</option><option>WeChat</option></select></div>
+      <div class="field"><label>Date</label><input id="rDate" type="date"></div>
+      <div class="field"><label>Créneau</label><div class="chips" id="slots">${['09:00','10:30','14:00','15:30','17:00'].map((s,i)=>`<span class="chip ${i===0?'active':''}" data-slot="${s}">${s}</span>`).join('')}</div></div>
+      <button class="btn btn-primary" onclick="bookRdv()">Confirmer le rendez-vous</button>
+      <div id="rResult" style="margin-top:14px"></div>
+    </div>
+  </div></section>
+`;
+function bookRdv(){
+  const date=$('#rDate').value||'à définir',canal=$('#rCanal').value,motif=$('#rMotif').value;
+  const slot=$('#slots .chip.active')?.dataset.slot||'09:00';
+  const appt={ref:'RDV-'+uid().slice(-6),date,slot,canal,motif,created:new Date().toLocaleString('fr-FR')};
+  const list=store('appts')||[];list.push(appt);store('appts',list);
+  $('#rResult').innerHTML=`<div class="ref-box">✅ Rendez-vous confirmé<br><b>${appt.ref}</b></div><p>${motif} — ${date} à ${slot} via ${canal}. Un rappel serait envoyé avant l’échange.</p><button class="btn btn-ghost btn-sm" data-link="client">Voir dans mon espace</button>`;
+  $$('#rResult [data-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.link)}));
+  toast('RDV confirmé : '+appt.ref);
+}
+
+/* ===== ESPACE CLIENT ===== */
+ROUTES.client=()=>{
+  const u=store('session');
+  if(!u) return loginPage('client');
+  const reqs=(store('requests')||[]).filter(r=>r.email===u.email);
+  const appts=(store('appts')||[]);
+  return `
+  ${pt('Espace client',u.name||'Mon tableau de bord','Suivez vos demandes, vos rendez-vous et vos documents.')}
+  <section><div class="wrap">
+    <div class="dash">
+      <div class="side">
+        <a class="active" onclick="dashTab('overview')">📊 Vue d’ensemble</a>
+        <a onclick="dashTab('reqs')">📋 Mes demandes</a>
+        <a onclick="dashTab('appts')">📅 Mes RDV</a>
+        <a onclick="dashTab('docs')">📄 Mes documents</a>
+        <a onclick="dashTab('profile')">👤 Mon profil</a>
+        <a onclick="logout()">🚪 Déconnexion</a>
+      </div>
+      <div id="dashMain"></div>
+    </div>
+  </div></section>`;
+};
+function dashTab(t){
+  $$('.side a').forEach(a=>a.classList.remove('active'));
+  event?.target?.classList?.add('active');
+  const u=store('session');const reqs=(store('requests')||[]).filter(r=>r.email===u.email);const appts=store('appts')||[];
+  const main=$('#dashMain');
+  if(t==='overview') main.innerHTML=`
+    <div class="kpis"><div class="kpi"><b>${reqs.length}</b><span>demandes</span></div><div class="kpi"><b>${appts.length}</b><span>rendez-vous</span></div><div class="kpi"><b>${reqs.filter(r=>r.status==='Reçue').length}</b><span>en cours</span></div><div class="kpi"><b>${reqs.filter(r=>r.status==='Clôturée').length}</b><span>clôturées</span></div></div>
+    <div class="card"><h3>Dernière demande</h3>${reqs.length?`<p><b>${reqs[reqs.length-1].ref}</b> — ${reqs[reqs.length-1].spec} — <span class="tag tag-amber">${reqs[reqs.length-1].status}</span></p>`:'<p>Aucune demande pour l\'instant.</p>'}<button class="btn btn-primary btn-sm" data-link="demande">Nouvelle demande</button></div>`;
+  if(t==='reqs') main.innerHTML=`<div class="card"><h3>Mes demandes</h3>${reqs.length?`<div class="tablewrap"><table><tr><th>Réf.</th><th>Spécialité</th><th>Offre</th><th>Statut</th></tr>${reqs.slice().reverse().map(r=>`<tr><td><b>${r.ref}</b></td><td>${r.spec||'—'}</td><td>${r.offer||'—'}</td><td><span class="tag tag-amber">${r.status}</span></td></tr>`).join('')}</table></div>`:'<p>Aucune demande. <a data-link="demande">Créer une demande</a></p>'}</div>`;
+  if(t==='appts') main.innerHTML=`<div class="card"><h3>Mes rendez-vous</h3>${appts.length?`<div class="tablewrap"><table><tr><th>Réf.</th><th>Date</th><th>Créneau</th><th>Canal</th></tr>${appts.slice().reverse().map(a=>`<tr><td>${a.ref}</td><td>${a.date}</td><td>${a.slot}</td><td>${a.canal}</td></tr>`).join('')}</table></div>`:'<p>Aucun RDV. <a data-link="rdv">Prendre un RDV</a></p>'}</div>`;
+  if(t==='docs') main.innerHTML=`<div class="card"><h3>Mes documents</h3><div class="info">Dans la démo, aucun document n’est stocké. En production : comptes rendus traduits, devis signés, attestations — accessibles ici, de façon confidentielle.</div></div>`;
+  if(t==='profile') main.innerHTML=`<div class="card"><h3>Mon profil</h3><p><b>Nom :</b> ${u.name}<br><b>Email :</b> ${u.email}</p><p class="disclaimer">Données locales à cette démonstration.</p></div>`;
+  $$('#dashMain [data-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.link)}));
+}
+
+/* ===== ADMIN ===== */
+ROUTES.admin=()=>{
+  const u=store('admin');
+  if(!u) return loginPage('admin');
+  const reqs=store('requests')||[];const appts=store('appts')||[];
+  return `
+  ${pt('Administration','Tableau de bord (démo)','Gestion des demandes, RDV et statistiques. Identifiants de démo : admin / admin.')}
+  <section><div class="wrap">
+    <div class="dash">
+      <div class="side">
+        <a class="active" onclick="adminTab('stats')">📊 Statistiques</a>
+        <a onclick="adminTab('reqs')">📋 Demandes</a>
+        <a onclick="adminTab('appts')">📅 RDV</a>
+        <a onclick="adminTab('hosp')">🏥 Hôpitaux</a>
+        <a onclick="adminLogout()">🚪 Déconnexion</a>
+      </div>
+      <div id="adminMain"></div>
+    </div>
+  </div></section>`;
+};
+function adminTab(t){
+  $$('.side a').forEach(a=>a.classList.remove('active'));event?.target?.classList?.add('active');
+  const reqs=store('requests')||[];const appts=store('appts')||[];
+  const main=$('#adminMain');
+  if(t==='stats') main.innerHTML=`
+    <div class="kpis"><div class="kpi"><b>${reqs.length}</b><span>demandes totales</span></div><div class="kpi"><b>${reqs.filter(r=>r.status==='Reçue').length}</b><span>en attente</span></div><div class="kpi"><b>${appts.length}</b><span>RDV planifiés</span></div><div class="kpi"><b>${DATA.hospitals.length}</b><span>établissements listés</span></div></div>
+    <div class="card"><h3>Répartition par offre</h3><div class="tablewrap"><table><tr><th>Offre</th><th>Demandes</th></tr>${PRICING.map(p=>`<tr><td>${p.name}</td><td>${reqs.filter(r=>r.offer===p.name).length}</td></tr>`).join('')}</table></div></div>`;
+  if(t==='reqs') main.innerHTML=`<div class="card"><h3>Toutes les demandes</h3>${reqs.length?`<div class="tablewrap"><table><tr><th>Réf.</th><th>Patient</th><th>Spécialité</th><th>Offre</th><th>Statut</th><th>Action</th></tr>${reqs.slice().reverse().map((r,i)=>`<tr><td><b>${r.ref}</b></td><td>${r.name}</td><td>${r.spec||'—'}</td><td>${r.offer||'—'}</td><td><span class="tag tag-amber">${r.status}</span></td><td><button class="btn btn-ghost btn-sm" onclick="advanceStatus(${i})">→</button></td></tr>`).join('')}</table></div>`:'<p>Aucune demande.</p>'}</div>`;
+  if(t==='appts') main.innerHTML=`<div class="card"><h3>Rendez-vous</h3>${appts.length?`<div class="tablewrap"><table><tr><th>Réf.</th><th>Motif</th><th>Date</th><th>Créneau</th><th>Canal</th></tr>${appts.slice().reverse().map(a=>`<tr><td>${a.ref}</td><td>${a.motif}</td><td>${a.date}</td><td>${a.slot}</td><td>${a.canal}</td></tr>`).join('')}</table></div>`:'<p>Aucun RDV.</p>'}</div>`;
+  if(t==='hosp') main.innerHTML=`<div class="card"><h3>Établissements référencés</h3><div class="tablewrap"><table><tr><th>Établissement</th><th>Ville</th><th>Spécialité</th><th>Intl.</th></tr>${DATA.hospitals.map(h=>`<tr><td>${h.name}</td><td>${h.city}</td><td>${h.spec}</td><td>${h.intl}</td></tr>`).join('')}</table></div></div>`;
+}
+function advanceStatus(i){
+  const reqs=store('requests')||[];const flow=['Reçue','En analyse','En cours','Clôturée'];
+  const cur=flow.indexOf(reqs[i].status);reqs[i].status=flow[(cur+1)%flow.length];store('requests',reqs);
+  adminTab('reqs');toast('Statut → '+reqs[i].status);
+}
+
+/* ===== LOGIN ===== */
+function loginPage(kind){
+  return `
+  ${pt(kind==='admin'?'Administration':'Espace client',kind==='admin'?'Accès administrateur':'Accès à votre espace','Identifiants de démonstration : email quelconque + mot de passe quelconque. (Admin : admin / admin)')}
+  <section><div class="wrap" style="max-width:440px">
+    <div class="form-card">
+      <div class="field"><label>Email</label><input id="lEmail" placeholder="vous@exemple.com"></div>
+      <div class="field"><label>Mot de passe</label><input id="lPass" type="password" placeholder="••••••"></div>
+      <button class="btn btn-primary" onclick="doLogin('${kind}')">Se connecter</button>
+      ${kind==='client'?`<p style="margin-top:14px;font-size:.85rem"><a data-link="demande">Pas encore de demande ? Créez-en une →</a></p>`:`<p class="disclaimer" style="margin-top:12px">Démo : admin / admin</p>`}
+    </div>
+  </div></section>`;
+}
+function doLogin(kind){
+  const e=$('#lEmail').value,p=$('#lPass').value;
+  if(!e||!p){toast('Saisir email et mot de passe');return}
+  if(kind==='admin'){
+    if(e==='admin'&&p==='admin'){store('admin',{name:'Administrateur',email:'admin'});go('admin')}
+    else{toast('Démo : admin / admin')}
+  }else{
+    store('session',{name:e.split('@')[0],email:e});go('client');
+  }
+}
+function logout(){localStorage.removeItem('hc_session');go('accueil')}
+function adminLogout(){localStorage.removeItem('hc_admin');go('accueil')}
+
+/* ===== AFTER RENDER : interactivités ===== */
+function afterRender(route){
+  // accordion
+  if(route==='faq') $$('.acc-item').forEach(it=>it.addEventListener('click',()=>it.classList.toggle('open')));
+  // chips filtres hôpitaux
+  if(route==='hopitaux'){
+    $$('.chip[data-filter]').forEach(c=>c.addEventListener('click',()=>{
+      const f=c.dataset.filter;
+      $$(`.chip[data-filter="${f}"]`).forEach(x=>x.classList.remove('active'));c.classList.add('active');filterHosp();
+    }));
+  }
+  // slots RDV
+  if(route==='rdv') $$('#slots .chip').forEach(c=>c.addEventListener('click',()=>{$$('#slots .chip').forEach(x=>x.classList.remove('active'));c.classList.add('active')}));
+  // dashboards initiaux
+  if(route==='client'&&store('session')) dashTab('overview');
+  if(route==='admin'&&store('admin')) adminTab('stats');
+  if(route==='demande') renderStep();
+}
+function filterHosp(){
+  const city=$(`.chip[data-filter="city"].active`)?.dataset.val;
+  const spec=$(`.chip[data-filter="spec"].active`)?.dataset.val;
+  const list=DATA.hospitals.filter(h=>(city==='Toutes'||h.city===city)&&(spec==='Toutes'||h.spec===spec));
+  $('#hList').innerHTML=list.length?list.map(hospitalCard).join(''):'<div class="card"><p>Aucun établissement pour ces filtres.</p></div>';
+  $$('#hList [data-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.link)}));
+}
+
+/* ===== LANGUE (FR complet ; EN partiel ; ZH notice) ===== */
+const I18N={
+  fr:{},
+  en:{accueil:'Home',services:'Services',hopitaux:'Find a hospital',specialites:'Specialties',process:'How it works',preparer:'Prepare your stay',hebergements:'Accommodation',transport:'Transport',partenaires:'Partners',blog:'Blog',faq:'FAQ',contact:'Contact',apropos:'About',demande:'Request support',client:'Client area'},
+  zh:{}
+};
+function setLang(l){
+  if(l==='zh'){toast('中文版本即将上线 — Version FR active');$('#lang').value='fr';l='fr'}
+  // traduction minimale des liens de nav pour EN
+  $$('#navlinks a').forEach(a=>{const k=a.dataset.link;a.textContent=l==='en'&&I18N.en[k]?I18N.en[k]:NAV.find(n=>n.k===k).l});
+}
+
+/* ===== INIT ===== */
+document.getElementById('year').textContent=new Date().getFullYear();
+buildNav();
+$('#lang').addEventListener('change',e=>setLang(e.target.value));
+// route initiale
+const startRoute=(location.hash||'#accueil').slice(1);
+render(ROUTES[startRoute]?startRoute:'accueil');
+// seed : si aucune demande, on en crée 2 fictives pour la démo admin/client
+if(!store('seeded')){
+  store('requests',[
+    {ref:'HC-DEMO1',name:'Aminata Diallo',email:'demo@exemple.ml',phone:'+22370000001',city:'Bamako',for:'Moi',spec:'Cardiologie',cityCN:'Pékin',desc:'Bilan cardiaque complet demandé.',offer:'Confort',date:'2026-02-10',budget:'300 000 - 800 000 FCFA',logi:'Oui, les deux',status:'En analyse',date_created:'03/12/2026',channel:'Formulaire web'},
+    {ref:'HC-DEMO2',name:'Sékou Kanté',email:'demo@exemple.ml',phone:'+22370000002',city:'Sikasso',for:'Un proche',spec:'Orthopédie',cityCN:'Shanghai',desc:'Prothèse de hanche envisagée.',offer:'Premium',date:'2026-03-01',budget:'Plus de 800 000 FCFA',logi:'Hébergement seulement',status:'En cours',date_created:'02/12/2026',channel:'WhatsApp'}
+  ]);
+  store('appts',[{ref:'RDV-DEMO1',date:'2026-12-09',slot:'10:30',canal:'WhatsApp',motif:'Premier échange d’orientation',created:'01/12/2026'}]);
+  store('seeded',true);
+}
+window.addEventListener('hashchange',()=>{const r=(location.hash||'#accueil').slice(1);render(ROUTES[r]?r:'accueil');window.scrollTo({top:0})});
+</script>
+</body>
+</html>
